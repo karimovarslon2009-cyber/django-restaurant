@@ -1,0 +1,23 @@
+/* Oilaviy restoran: Rishton lagani: chinni-oq fon, kobalt ko‘k naqsh va anor qizil urg‘u, Prata va Commissioner shriftlari, nuqtali chiziq bilan narxga tutashgan menyu qatorlari. */
+:root{--bg:#f7f6f2;--surface:#fff;--ink:#141c3a;--muted:#56607a;--line:#d6dae8;--pom:#c2264b;--radius:18px;--btn-radius:999px;--display:"Prata",Georgia,serif;--body:"Commissioner",system-ui,sans-serif}
+h1,h2,h3{font-weight:400}h1{font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.04}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,60px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero-copy{display:grid;gap:20px}
+.guests{display:grid;gap:10px}.guests p{font-weight:600}.guest-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-width:64px;min-height:52px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font:600 1.15rem var(--body);cursor:pointer}.chip:hover{background:var(--accent);color:#fff}
+.lagan svg{width:100%;max-width:440px;display:block;margin-inline:auto;filter:drop-shadow(0 24px 30px #1d3fa633)}
+.spin{transform-origin:150px 150px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.menu .items{gap:0 56px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.menu .group{break-inside:avoid}.group-title{font:400 1.6rem var(--display);color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:6px}
+.items{gap:0}
+.item{display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:2px 10px;align-items:baseline;padding:14px 0}
+.item-main{display:contents}.item-name{grid-column:1;font-weight:600;font-size:1.1rem}
+.item::after{content:"";grid-column:2;grid-row:1;border-bottom:2px dotted #9aa5c4;transform:translateY(-4px)}
+.item-price{grid-column:3;grid-row:1;font-weight:600;color:var(--pom);white-space:nowrap}
+.item-desc{grid-column:1/-1;color:var(--muted)}.item-meta{grid-column:1/3;font-size:.85rem;color:var(--muted)}.item-link{grid-column:3;justify-self:end;font-size:.9rem;color:var(--accent)}
+.item-img{grid-column:1/-1}
+.today{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--accent);color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);margin-block:var(--gap)}.today p{max-width:56ch;color:#dfe5ff}.today .btn{background:#fff;color:var(--accent)}
+.visit{background:#eaeefa}.foot{background:var(--ink)}
+.form{background:#fff;border-radius:24px;padding:clamp(20px,3vw,34px);border:1px solid var(--line)}
+@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}.lagan svg{max-width:300px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}

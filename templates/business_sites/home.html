@@ -1,0 +1,46 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>{{ site.hero }}</h1>
+      <p class="lead">{{ site.description }}</p>
+      <form class="guests" method="get" action="{% url 'contact' %}">
+        <input type="hidden" name="order_method" value="Stol band qilish">
+        <p id="guests-label">Necha kishi bo‘lasiz?</p>
+        <div class="guest-row" role="group" aria-labelledby="guests-label">
+          <button class="chip" name="servings" value="2">2</button><button class="chip" name="servings" value="4">4</button><button class="chip" name="servings" value="6">6</button><button class="chip" name="servings" value="10">10 va ko‘proq</button>
+        </div>
+      </form>
+    </div>
+    <div class="lagan" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <circle cx="150" cy="150" r="146" fill="#fff" stroke="#1d3fa6" stroke-width="4"/>
+        <g class="spin">
+          <circle cx="150" cy="150" r="128" fill="none" stroke="#1d3fa6" stroke-width="10" stroke-dasharray="4 14"/>
+          <g fill="#1d3fa6">
+            <path id="pt" d="M150 34c14 18 14 36 0 52c-14-16-14-34 0-52z"/>
+            <use href="#pt" transform="rotate(45 150 150)"/><use href="#pt" transform="rotate(90 150 150)"/><use href="#pt" transform="rotate(135 150 150)"/><use href="#pt" transform="rotate(180 150 150)"/><use href="#pt" transform="rotate(225 150 150)"/><use href="#pt" transform="rotate(270 150 150)"/><use href="#pt" transform="rotate(315 150 150)"/>
+          </g>
+        </g>
+        <circle cx="150" cy="150" r="56" fill="#e9c46a"/>
+        <circle cx="150" cy="150" r="56" fill="none" stroke="#c2264b" stroke-width="3" stroke-dasharray="2 6"/>
+        <g fill="#c2264b"><circle cx="132" cy="140" r="5"/><circle cx="162" cy="134" r="4"/><circle cx="150" cy="166" r="5"/><circle cx="170" cy="160" r="4"/></g>
+        <g stroke="#e07a1f" stroke-width="6" stroke-linecap="round"><path d="M126 152l14-6"/><path d="M146 146l16 4"/><path d="M138 160l14 2"/><path d="M160 162l12-6"/></g><circle cx="150" cy="128" r="9" fill="#a86b3c"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="wrap block menu">
+  <div class="block-head"><h2>Menyu</h2><p>Narxlar bir porsiya uchun.</p></div>
+  {% include "business_sites/_items.html" %}
+</section>
+<section class="wrap block today">
+  <div><h2>Kun taomi</h2><p>Har juma tushgacha qozonda to‘y oshi. Qolgan kunlari oshpaz tanlovi: dimlama, norin yoki chuchvara.</p></div>
+  <a class="btn" href="{% url 'contact' %}?order_method=Olib+ketish&amp;dish=Kun+taomi">Oldindan buyurtma</a>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
